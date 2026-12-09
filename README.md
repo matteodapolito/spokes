@@ -48,6 +48,9 @@ How everything works is in [docs/](docs/README.md).
 [MIT](LICENSE). The Spokes name and logo are not covered by the license; see
 [TRADEMARK.md](TRADEMARK.md).
 
+Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) first. Everyone taking part
+follows the [code of conduct](CODE_OF_CONDUCT.md).
+
 ---
 
 <details>
@@ -82,6 +85,7 @@ release.
 - A plain tag (`v1.2.0`) is a normal release.
 - A pre-release tag (`v1.2.0-beta.1`) is published as a pre-release.
 
+The **Test build** workflow builds the same signed DMG from any branch, without releasing it.
 The steps and the one-time setup are in [docs/releasing.md](docs/releasing.md).
 
 </details>

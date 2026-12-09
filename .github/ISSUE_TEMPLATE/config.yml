@@ -1,1 +1,8 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/matteodapolito/spokes/security/advisories/new
+    about: Privately, so it can be fixed before it is public. Please don't open an issue.
+  - name: Read the documentation
+    url: https://github.com/matteodapolito/spokes/blob/main/docs/README.md
+    about: How the wheel, triggers, actions, profiles and providers work.

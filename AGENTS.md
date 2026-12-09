@@ -3,7 +3,7 @@
 The shared, tool-agnostic contract for anyone working on **Spokes**: a native macOS app that
 opens a radial wheel of actions around the cursor. Spokes is open source (MIT) and free; AI
 actions run on the user's own key and there is no Spokes server. Human-oriented docs
-live in `README.md`, `CONTRIBUTING.md` and `docs/`.
+live in `README.md`, `CONTRIBUTING.md` and `docs/`. `CLAUDE.md` only imports this file.
 
 ## Layout
 

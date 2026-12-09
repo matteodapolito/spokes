@@ -13,12 +13,13 @@ let package = Package(
         .library(
             name: "SpokesKit",
             targets: [
-                "SpokesCore",
+                "SpokesCore", "SpokesDesignSystem",
             ]
         )
     ],
     targets: [
         .target(name: "SpokesCore"),
+        .target(name: "SpokesDesignSystem", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesCoreTests", dependencies: ["SpokesCore"]),
     ],
     swiftLanguageModes: [.v6]

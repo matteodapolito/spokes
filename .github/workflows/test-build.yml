@@ -49,6 +49,7 @@ jobs:
           certificate-p12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
           certificate-password: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
           notary-key-p8: ${{ secrets.NOTARY_API_KEY_P8 }}
+          sparkle-private-key: ${{ secrets.SPARKLE_PRIVATE_KEY }}
 
       - name: Build, notarise and staple
         env:
@@ -59,7 +60,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Spokes-${{ steps.version.outputs.version }}
-          path: app/build/release/Spokes-*.dmg*
+          path: app/build/release/Spokes-*
           retention-days: 14
           if-no-files-found: error
 

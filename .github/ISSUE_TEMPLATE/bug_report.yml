@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in Spokes doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: The app you were in
+      placeholder: e.g. Slack, Mail, Safari
+  - type: dropdown
+    id: trigger
+    attributes:
+      label: How you opened the wheel
+      options:
+        - Force click
+        - Three or four finger tap or click
+        - Keyboard shortcut
+        - Modifier click
+  - type: input
+    id: versions
+    attributes:
+      label: Spokes and macOS versions
+      placeholder: e.g. Spokes 1.0.0, macOS 26.2
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: >
+        Optional. `log show --last 5m --info --predicate 'subsystem == "app.getspokes.mac"'`.
+        Spokes never logs your text or your key, but read them before pasting.
+      render: text

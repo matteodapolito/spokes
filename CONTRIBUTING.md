@@ -70,8 +70,9 @@ them, in lowercase and without a full stop. Add `!` after the type for a breakin
 
 ## Maintainers
 
-[@matteodapolito](https://github.com/matteodapolito) reviews and merges pull requests and is the
-only one who tags releases.
+[@matteodapolito](https://github.com/matteodapolito) is the maintainer. Every pull request
+needs the maintainer's approval and a green CI before it is merged, and only the maintainer
+tags releases. Workflows on a first pull request wait for the maintainer to start them.
 
 ## License
 

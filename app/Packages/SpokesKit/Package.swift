@@ -14,7 +14,7 @@ let package = Package(
             name: "SpokesKit",
             targets: [
                 "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel", "SpokesTextBridge",
-                "SpokesContext", "SpokesActions", "SpokesNetworking",
+                "SpokesContext", "SpokesActions", "SpokesNetworking", "SpokesIntelligence",
             ]
         )
     ],
@@ -27,12 +27,17 @@ let package = Package(
         .target(name: "SpokesContext", dependencies: ["SpokesCore"]),
         .target(name: "SpokesActions", dependencies: ["SpokesCore"]),
         .target(name: "SpokesNetworking", dependencies: ["SpokesCore"]),
+        .target(name: "SpokesIntelligence", dependencies: ["SpokesCore", "SpokesNetworking", "SpokesDesignSystem"]),
         .testTarget(name: "SpokesCoreTests", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesTriggersTests", dependencies: ["SpokesTriggers"]),
         .testTarget(name: "SpokesWheelTests", dependencies: ["SpokesWheel"]),
         .testTarget(name: "SpokesContextTests", dependencies: ["SpokesContext", "SpokesCore"]),
         .testTarget(name: "SpokesActionsTests", dependencies: ["SpokesActions", "SpokesCore"]),
         .testTarget(name: "SpokesNetworkingTests", dependencies: ["SpokesNetworking"]),
+        .testTarget(
+            name: "SpokesIntelligenceTests",
+            dependencies: ["SpokesIntelligence", "SpokesNetworking", "SpokesCore"]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

@@ -14,6 +14,7 @@ let package = Package(
             name: "SpokesKit",
             targets: [
                 "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel", "SpokesTextBridge",
+                "SpokesContext",
             ]
         )
     ],
@@ -23,9 +24,11 @@ let package = Package(
         .target(name: "SpokesTriggers", dependencies: ["SpokesCore"]),
         .target(name: "SpokesWheel", dependencies: ["SpokesCore", "SpokesDesignSystem"]),
         .target(name: "SpokesTextBridge", dependencies: ["SpokesCore"]),
+        .target(name: "SpokesContext", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesCoreTests", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesTriggersTests", dependencies: ["SpokesTriggers"]),
         .testTarget(name: "SpokesWheelTests", dependencies: ["SpokesWheel"]),
+        .testTarget(name: "SpokesContextTests", dependencies: ["SpokesContext", "SpokesCore"]),
     ],
     swiftLanguageModes: [.v6]
 )

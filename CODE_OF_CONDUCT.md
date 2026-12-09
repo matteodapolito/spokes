@@ -59,9 +59,10 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the maintainer, [@matteodapolito](https://github.com/matteodapolito), privately:
-open the **⋯** menu on the comment, issue or pull request and choose **Report content ›
-Report to repository admins**.
+reported to GitHub: open the **⋯** menu on the comment, issue or pull request and choose
+**Report content**, or use [GitHub's reporting form](https://github.com/contact/report-abuse).
+The maintainer, [@matteodapolito](https://github.com/matteodapolito), moderates this repository
+and acts on what is reported to GitHub or seen in the project.
 All complaints will be reviewed and investigated promptly and fairly.
 
 All community leaders are obligated to respect the privacy and security of the

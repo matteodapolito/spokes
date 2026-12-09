@@ -37,6 +37,8 @@ select and paste the result. To use AI actions, connect your own key or a local 
   local model with Ollama or LM Studio. The model list comes from the provider.
 - **[Private by design](docs/privacy.md).** Your text goes straight to the provider you chose,
   your key stays in the Keychain, and Spokes has no server.
+- **[Automatic updates](docs/updates.md).** Signed, notarised updates, with an optional beta
+  channel.
 - **Languages.** English and Italian.
 
 ## Documentation

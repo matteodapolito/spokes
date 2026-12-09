@@ -23,6 +23,7 @@ All notable changes to Spokes are documented here. The format follows
 - Utility actions: open a URL with the selection in it, run a Shortcut, paste a snippet, run a
   shell script or an AppleScript.
 - Guided onboarding with permissions, the trigger and the AI provider.
+- Automatic updates, signed and notarised, with an optional beta channel.
 - English and Italian.
 
 [Unreleased]: https://github.com/matteodapolito/spokes/commits/main

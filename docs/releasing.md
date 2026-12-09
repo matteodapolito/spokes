@@ -49,6 +49,13 @@ it with Developer ID, packs a signed DMG, notarises and staples it, writes the n
 creates a **draft** release, marked as a pre-release for a beta. Download the DMG, open it on
 a clean Mac, then publish the draft.
 
+Publishing it runs [appcast.yml](../.github/workflows/appcast.yml), which rebuilds the update
+feed from the published releases and deploys it to
+`https://matteodapolito.github.io/spokes/appcast.xml`: installed copies of Spokes see the
+update within a day. A pre-release is offered only to users who turned on beta versions.
+Editing a published release's notes updates the feed too; deleting a release, or turning it
+back into a draft, takes it out.
+
 ## Test builds
 
 To try a branch as a signed, notarised app without releasing it, run the **Test build**
@@ -87,6 +94,31 @@ tags and for test builds started from `main`. Add these secrets to it:
 | `NOTARY_API_KEY_P8` | The contents of an App Store Connect API key (.p8) with the Developer role |
 | `NOTARY_API_KEY_ID` | That key's id |
 | `NOTARY_API_ISSUER_ID` | The issuer id shown above the keys in App Store Connect |
+| `SPARKLE_PRIVATE_KEY` | The update signing key (below) |
 
-The build also runs on the release Mac, with the same environment variables and a
-`Local.xcconfig` that sets `SPOKES_TEAM_ID`: `app/Scripts/release.sh 1.2.0`.
+### Update signing
+
+Sparkle installs only updates signed with the EdDSA key whose public half is built into the
+app. Create the key once, on your Mac:
+
+```sh
+make update-key
+```
+
+It stores the private key in your login keychain and prints the public key: put that in
+`SPARKLE_PUBLIC_KEY` in `app/project.yml`. Then export the private key and add the file's
+contents as the `SPARKLE_PRIVATE_KEY` secret:
+
+```sh
+app/Packages/SpokesKit/.build/artifacts/sparkle/Sparkle/bin/generate_keys -x sparkle-private-key
+```
+
+Delete the exported file afterwards, and back up the key: without it, existing installs can't
+verify new updates. Never commit either file.
+
+GitHub Pages is set to deploy from GitHub Actions, and its `github-pages` environment allows
+`main` and `v*` tags.
+
+The build also runs on the release Mac, with the same environment variables (including
+`SPARKLE_PRIVATE_KEY_PATH`) and a `Local.xcconfig` that sets `SPOKES_TEAM_ID`:
+`app/Scripts/release.sh 1.2.0`.

@@ -15,7 +15,7 @@ let package = Package(
             targets: [
                 "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel", "SpokesTextBridge",
                 "SpokesContext", "SpokesActions", "SpokesNetworking", "SpokesIntelligence", "SpokesPermissions",
-                "SpokesVoice", "SpokesOnboarding",
+                "SpokesVoice", "SpokesOnboarding", "SpokesSettings",
             ]
         )
     ],
@@ -33,6 +33,10 @@ let package = Package(
         .target(name: "SpokesVoice", dependencies: ["SpokesCore"]),
         .target(
             name: "SpokesOnboarding",
+            dependencies: ["SpokesCore", "SpokesDesignSystem", "SpokesPermissions", "SpokesIntelligence"]
+        ),
+        .target(
+            name: "SpokesSettings",
             dependencies: ["SpokesCore", "SpokesDesignSystem", "SpokesPermissions", "SpokesIntelligence"]
         ),
         .testTarget(name: "SpokesCoreTests", dependencies: ["SpokesCore"]),

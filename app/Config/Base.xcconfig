@@ -1,0 +1,28 @@
+// Shared build settings.
+//
+// Signing: Spokes is signed ONLY with the team id you put in Local.xcconfig (git-ignored):
+//   SPOKES_TEAM_ID = ABCDE12345
+// The build fails if Xcode ends up with any other team (see Scripts/verify-signing-team.sh).
+//
+// Without a team the app is signed with Spokes.adhoc.entitlements, by:
+//   - SPOKES_LOCAL_IDENTITY, a self-signed certificate made by `make dev-cert` that belongs to
+//     no team, so macOS keeps the Accessibility permission across rebuilds; or
+//   - ad hoc ("Sign to Run Locally") when it is not set.
+SPOKES_TEAM_ID =
+DEVELOPMENT_TEAM = $(SPOKES_TEAM_ID)
+
+SPOKES_LOCAL_IDENTITY =
+
+// Picked by whether SPOKES_TEAM_ID is empty: the `_` variants exist only for "no team".
+SPOKES_ADHOC_IDENTITY_ = $(SPOKES_LOCAL_IDENTITY:default=-)
+SPOKES_ADHOC_STYLE_ = Manual
+// Hardened runtime only loads libraries signed by the same team, and local builds have none.
+// It is needed for notarisation, so team-signed builds always keep it.
+SPOKES_ADHOC_HARDENED_RUNTIME_ = NO
+SPOKES_ADHOC_ENTITLEMENTS_ = Config/Spokes.adhoc.entitlements
+SPOKES_CODE_SIGN_IDENTITY = $(SPOKES_ADHOC_IDENTITY_$(SPOKES_TEAM_ID):default=Apple Development)
+SPOKES_CODE_SIGN_STYLE = $(SPOKES_ADHOC_STYLE_$(SPOKES_TEAM_ID):default=Automatic)
+SPOKES_ENABLE_HARDENED_RUNTIME = $(SPOKES_ADHOC_HARDENED_RUNTIME_$(SPOKES_TEAM_ID):default=YES)
+SPOKES_CODE_SIGN_ENTITLEMENTS = $(SPOKES_ADHOC_ENTITLEMENTS_$(SPOKES_TEAM_ID):default=Config/Spokes.entitlements)
+
+#include? "Local.xcconfig"

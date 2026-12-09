@@ -1,0 +1,82 @@
+# XcodeGen spec. Generate the project with `make project`; never commit Spokes.xcodeproj.
+name: Spokes
+options:
+  bundleIdPrefix: app.getspokes
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+
+packages:
+  SpokesKit:
+    path: Packages/SpokesKit
+
+targets:
+  Spokes:
+    type: application
+    platform: macOS
+    sources:
+      - path: Spokes
+        excludes:
+          - Info.plist
+    # Info.plist is generated from these properties: edit them here. Entitlements: Config/.
+    info:
+      path: Spokes/Info.plist
+      properties:
+        CFBundleDisplayName: Spokes
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSUIElement: true
+        CFBundleLocalizations: [en, it]
+        NSAppleEventsUsageDescription: Spokes runs the AppleScript actions you create.
+        NSMicrophoneUsageDescription: Spokes listens only while you dictate, and turns your words into text on your Mac.
+        NSHumanReadableCopyright: © 2026 Matteo D'Apolito. MIT License.
+        # Local models (Ollama, LM Studio) answer over plain HTTP on this Mac.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    preBuildScripts:
+      - name: Verify signing team
+        path: Scripts/verify-signing-team.sh
+        basedOnDependencyAnalysis: false
+    dependencies:
+      - package: SpokesKit
+        product: SpokesKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.getspokes.mac
+        PRODUCT_NAME: Spokes
+        INFOPLIST_FILE: Spokes/Info.plist
+        # Ad hoc unless Local.xcconfig names our team: see Config/Base.xcconfig.
+        CODE_SIGN_ENTITLEMENTS: $(SPOKES_CODE_SIGN_ENTITLEMENTS)
+        CODE_SIGN_IDENTITY: $(SPOKES_CODE_SIGN_IDENTITY)
+        CODE_SIGN_STYLE: $(SPOKES_CODE_SIGN_STYLE)
+        ENABLE_HARDENED_RUNTIME: $(SPOKES_ENABLE_HARDENED_RUNTIME)
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: YES
+
+schemes:
+  Spokes:
+    build:
+      targets:
+        Spokes: all
+    run:
+      config: Debug
+    archive:
+      config: Release

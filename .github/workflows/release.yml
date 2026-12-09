@@ -1,0 +1,111 @@
+name: Release
+
+# Pushing a tag like v1.0.0 or v1.0.0-beta.1 (scripts/release.sh makes it) builds, signs,
+# notarises and publishes Spokes as a draft release. The secrets are in docs/releasing.md.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+      - "v[0-9]+.[0-9]+.[0-9]+-beta.[0-9]+"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-26
+    timeout-minutes: 45
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install XcodeGen and git-cliff
+        run: brew install xcodegen git-cliff
+
+      - name: Import the Developer ID certificate
+        env:
+          CERTIFICATE_P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          keychain_password="$(uuidgen)"
+          security create-keychain -p "$keychain_password" "$keychain"
+          security set-keychain-settings -lut 3600 "$keychain"
+          security unlock-keychain -p "$keychain_password" "$keychain"
+          printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          rm "$RUNNER_TEMP/certificate.p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain"
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+
+      - name: Configure the signing team
+        env:
+          TEAM_ID: ${{ secrets.SPOKES_TEAM_ID }}
+        run: printf 'SPOKES_TEAM_ID = %s\n' "$TEAM_ID" > app/Config/Local.xcconfig
+
+      - name: Build, notarise and staple
+        env:
+          NOTARY_KEY: ${{ secrets.NOTARY_API_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
+          NOTARY_ISSUER_ID: ${{ secrets.NOTARY_API_ISSUER_ID }}
+        run: |
+          export NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8"
+          printf '%s' "$NOTARY_KEY" > "$NOTARY_KEY_PATH"
+          app/Scripts/release.sh "${GITHUB_REF_NAME#v}"
+
+      - name: Write the release notes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          tag="$GITHUB_REF_NAME"
+          version="${tag#v}"
+          notes="$RUNNER_TEMP/notes.md"
+          previous="$(git describe --tags --abbrev=0 "$tag^" 2>/dev/null || true)"
+
+          # A release uses its CHANGELOG.md section; a pre-release, the commits since the last
+          # release.
+          case "$version" in
+            *-beta.*) git-cliff --unreleased --tag "$tag" --strip all | sed '1d' > "$notes" ;;
+            *) awk -v v="$version" '
+                 $0 ~ "^## \\[" v "\\]" { found = 1; next }
+                 found && (/^## \[/ || /^\[[^]]+\]: /) { exit }
+                 found { print }
+               ' CHANGELOG.md > "$notes" ;;
+          esac
+          if ! grep -q '[^[:space:]]' "$notes"; then
+            echo "::error::No release notes for $version: CHANGELOG.md has no section for it."
+            exit 1
+          fi
+
+          if [ -n "$previous" ]; then
+            {
+              echo
+              echo "## Changelog"
+              echo
+              echo "**Full Changelog**: https://github.com/$GITHUB_REPOSITORY/compare/$previous...$tag"
+              echo
+              git log --no-merges --format='- %h %s' "$previous..$tag"
+            } >> "$notes"
+          fi
+
+      - name: Publish a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          prerelease=""
+          case "$version" in *-beta.*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag $prerelease \
+            --title "Spokes $version" --notes-file "$RUNNER_TEMP/notes.md" \
+            "app/build/release/Spokes-$version.dmg" "app/build/release/Spokes-$version.dmg.sha256"
+
+      - name: Remove the signing keychain
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/release.keychain-db" || true

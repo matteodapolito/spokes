@@ -49,6 +49,18 @@ it with Developer ID, packs a signed DMG, notarises and staples it, writes the n
 creates a **draft** release, marked as a pre-release for a beta. Download the DMG, open it on
 a clean Mac, then publish the draft.
 
+## Test builds
+
+To try a branch as a signed, notarised app without releasing it, run the **Test build**
+workflow from the Actions tab, or:
+
+```sh
+gh workflow run test-build.yml -f ref=<branch-or-sha>
+```
+
+It builds `<version>-test.<short sha>` and attaches the DMG to the workflow run for 14 days. It
+never tags or creates a release.
+
 ## The changelog on the website
 
 The website reads the published releases from the GitHub API, so it updates when a release is
@@ -64,8 +76,8 @@ the browser: unauthenticated requests are limited to 60 an hour per IP.
 
 ## One-time setup
 
-In the repository's **Settings › Environments**, create an environment named `release`, with
-yourself as a required reviewer, and add these secrets to it:
+In the repository's **Settings › Environments**, the `release` environment runs only for `v*`
+tags and for test builds started from `main`. Add these secrets to it:
 
 | Secret | What it is |
 |---|---|

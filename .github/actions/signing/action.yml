@@ -1,0 +1,49 @@
+name: Set up signing
+description: >
+  Imports the Developer ID certificate into a temporary keychain, writes the signing team to
+  Local.xcconfig and the notary key to a file. The caller deletes the keychain when it's done.
+
+inputs:
+  team-id:
+    description: The Apple Developer team id that signs Spokes
+    required: true
+  certificate-p12:
+    description: The Developer ID Application certificate and key, as base64-encoded .p12
+    required: true
+  certificate-password:
+    description: The .p12 password
+    required: true
+  notary-key-p8:
+    description: The App Store Connect API key used to notarise
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Import the Developer ID certificate
+      shell: bash
+      env:
+        CERTIFICATE_P12: ${{ inputs.certificate-p12 }}
+        CERTIFICATE_PASSWORD: ${{ inputs.certificate-password }}
+      run: |
+        keychain="$RUNNER_TEMP/release.keychain-db"
+        keychain_password="$(uuidgen)"
+        security create-keychain -p "$keychain_password" "$keychain"
+        security set-keychain-settings -lut 3600 "$keychain"
+        security unlock-keychain -p "$keychain_password" "$keychain"
+        printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+        security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" \
+          -T /usr/bin/codesign -T /usr/bin/security
+        rm "$RUNNER_TEMP/certificate.p12"
+        security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain"
+        security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+
+    - name: Configure the signing team and the notary key
+      shell: bash
+      env:
+        TEAM_ID: ${{ inputs.team-id }}
+        NOTARY_KEY: ${{ inputs.notary-key-p8 }}
+      run: |
+        printf 'SPOKES_TEAM_ID = %s\n' "$TEAM_ID" > app/Config/Local.xcconfig
+        printf '%s' "$NOTARY_KEY" > "$RUNNER_TEMP/notary.p8"
+        echo "NOTARY_KEY_PATH=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"

@@ -28,37 +28,19 @@ jobs:
       - name: Install XcodeGen and git-cliff
         run: brew install xcodegen git-cliff
 
-      - name: Import the Developer ID certificate
-        env:
-          CERTIFICATE_P12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
-          CERTIFICATE_PASSWORD: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
-        run: |
-          keychain="$RUNNER_TEMP/release.keychain-db"
-          keychain_password="$(uuidgen)"
-          security create-keychain -p "$keychain_password" "$keychain"
-          security set-keychain-settings -lut 3600 "$keychain"
-          security unlock-keychain -p "$keychain_password" "$keychain"
-          printf '%s' "$CERTIFICATE_P12" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
-          security import "$RUNNER_TEMP/certificate.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" \
-            -T /usr/bin/codesign -T /usr/bin/security
-          rm "$RUNNER_TEMP/certificate.p12"
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$keychain_password" "$keychain"
-          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
-
-      - name: Configure the signing team
-        env:
-          TEAM_ID: ${{ secrets.SPOKES_TEAM_ID }}
-        run: printf 'SPOKES_TEAM_ID = %s\n' "$TEAM_ID" > app/Config/Local.xcconfig
+      - name: Set up signing
+        uses: ./.github/actions/signing
+        with:
+          team-id: ${{ secrets.SPOKES_TEAM_ID }}
+          certificate-p12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
+          certificate-password: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
+          notary-key-p8: ${{ secrets.NOTARY_API_KEY_P8 }}
 
       - name: Build, notarise and staple
         env:
-          NOTARY_KEY: ${{ secrets.NOTARY_API_KEY_P8 }}
           NOTARY_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
           NOTARY_ISSUER_ID: ${{ secrets.NOTARY_API_ISSUER_ID }}
-        run: |
-          export NOTARY_KEY_PATH="$RUNNER_TEMP/notary.p8"
-          printf '%s' "$NOTARY_KEY" > "$NOTARY_KEY_PATH"
-          app/Scripts/release.sh "${GITHUB_REF_NAME#v}"
+        run: app/Scripts/release.sh "${GITHUB_REF_NAME#v}"
 
       - name: Write the release notes
         env:

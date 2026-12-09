@@ -13,7 +13,7 @@ let package = Package(
         .library(
             name: "SpokesKit",
             targets: [
-                "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel",
+                "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel", "SpokesTextBridge",
             ]
         )
     ],
@@ -22,6 +22,7 @@ let package = Package(
         .target(name: "SpokesDesignSystem", dependencies: ["SpokesCore"]),
         .target(name: "SpokesTriggers", dependencies: ["SpokesCore"]),
         .target(name: "SpokesWheel", dependencies: ["SpokesCore", "SpokesDesignSystem"]),
+        .target(name: "SpokesTextBridge", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesCoreTests", dependencies: ["SpokesCore"]),
         .testTarget(name: "SpokesTriggersTests", dependencies: ["SpokesTriggers"]),
         .testTarget(name: "SpokesWheelTests", dependencies: ["SpokesWheel"]),

@@ -30,7 +30,8 @@ final class WindowRouter {
 
     func showSettings(_ pane: SettingsView.Pane? = nil) {
         if let pane { SettingsView.select(pane) }
-        let view = SettingsView(isMultitouchAvailable: environment.isMultitouchAvailable)
+        let view = SettingsView(
+            isMultitouchAvailable: environment.isMultitouchAvailable, updates: environment.updates)
         settings = present(view, title: "Spokes Settings", existing: settings, style: [.titled, .closable])
     }
 

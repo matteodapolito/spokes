@@ -8,7 +8,7 @@ struct SpokesApp: App {
 
     var body: some Scene {
         MenuBarExtra {
-            MenuBarContent(router: delegate.router)
+            MenuBarContent(router: delegate.router, updates: delegate.environment.updates)
         } label: {
             Image(systemName: "circle.grid.cross")
                 .accessibilityLabel("Spokes")
@@ -34,11 +34,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
 private struct MenuBarContent: View {
     let router: WindowRouter
+    let updates: AppUpdating
 
     var body: some View {
+        if let version = updates.pendingUpdateVersion {
+            Button("Install Spokes \(version)…") { updates.checkForUpdates() }
+            Divider()
+        }
         Button("Settings…") { router.showSettings() }
             .keyboardShortcut(",")
         Button("Show Welcome…") { router.showOnboarding() }
+        if updates.isAvailable {
+            Button("Check for Updates…") { updates.checkForUpdates() }
+                .disabled(!updates.canCheckForUpdates)
+        }
         Divider()
         Button("Quit Spokes") { NSApp.terminate(nil) }
             .keyboardShortcut("q")

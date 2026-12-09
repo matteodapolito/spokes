@@ -364,6 +364,36 @@
         }
       }
     },
+    "Check Now" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla ora"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla aggiornamenti…"
+          }
+        }
+      }
+    },
+    "Check for updates automatically" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla gli aggiornamenti automaticamente"
+          }
+        }
+      }
+    },
     "Choose a model" : {
       "localizations" : {
         "it" : {
@@ -544,6 +574,16 @@
         }
       }
     },
+    "Development builds don't update themselves." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le build di sviluppo non si aggiornano da sole."
+          }
+        }
+      }
+    },
     "Dictate" : {
       "localizations" : {
         "it" : {
@@ -580,6 +620,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fatto"
+          }
+        }
+      }
+    },
+    "Download and install updates automatically" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scarica e installa gli aggiornamenti automaticamente"
           }
         }
       }
@@ -734,6 +784,16 @@
         }
       }
     },
+    "Get beta versions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ricevi le versioni beta"
+          }
+        }
+      }
+    },
     "Get started" : {
       "localizations" : {
         "it" : {
@@ -884,6 +944,16 @@
         }
       }
     },
+    "Install Spokes %@…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installa Spokes %@…"
+          }
+        }
+      }
+    },
     "Instructions" : {
       "localizations" : {
         "it" : {
@@ -930,6 +1000,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lingua"
+          }
+        }
+      }
+    },
+    "Last checked %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultimo controllo %@"
           }
         }
       }
@@ -1060,6 +1140,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nuova azione"
+          }
+        }
+      }
+    },
+    "New features a few weeks early, with a few more rough edges." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le novità qualche settimana prima, con qualche imperfezione in più."
           }
         }
       }
@@ -1787,6 +1877,16 @@
     "Spokes" : {
       "shouldTranslate" : false
     },
+    "Spokes %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes %@"
+          }
+        }
+      }
+    },
     "Spokes Settings" : {
       "localizations" : {
         "it" : {
@@ -1803,6 +1903,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spokes le chiede una volta sola, la prima volta che usi l’azione o la aggiungi alla ruota."
+          }
+        }
+      }
+    },
+    "Spokes checks GitHub once a day. Updates are signed and notarised." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes controlla GitHub una volta al giorno. Gli aggiornamenti sono firmati e notarizzati."
           }
         }
       }
@@ -2133,6 +2243,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tipo"
+          }
+        }
+      }
+    },
+    "Updates" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiornamenti"
           }
         }
       }

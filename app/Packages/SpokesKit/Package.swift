@@ -15,9 +15,12 @@ let package = Package(
             targets: [
                 "SpokesCore", "SpokesDesignSystem", "SpokesTriggers", "SpokesWheel", "SpokesTextBridge",
                 "SpokesContext", "SpokesActions", "SpokesNetworking", "SpokesIntelligence", "SpokesPermissions",
-                "SpokesVoice", "SpokesOnboarding", "SpokesSettings",
+                "SpokesVoice", "SpokesOnboarding", "SpokesSettings", "SpokesUpdates",
             ]
         )
+    ],
+    dependencies: [
+        .package(url: "https://github.com/sparkle-project/Sparkle", from: "2.10.1")
     ],
     targets: [
         .target(name: "SpokesCore"),
@@ -31,6 +34,10 @@ let package = Package(
         .target(name: "SpokesIntelligence", dependencies: ["SpokesCore", "SpokesNetworking", "SpokesDesignSystem"]),
         .target(name: "SpokesPermissions", dependencies: ["SpokesCore"]),
         .target(name: "SpokesVoice", dependencies: ["SpokesCore"]),
+        .target(
+            name: "SpokesUpdates",
+            dependencies: ["SpokesCore", .product(name: "Sparkle", package: "Sparkle")]
+        ),
         .target(
             name: "SpokesOnboarding",
             dependencies: ["SpokesCore", "SpokesDesignSystem", "SpokesPermissions", "SpokesIntelligence"]

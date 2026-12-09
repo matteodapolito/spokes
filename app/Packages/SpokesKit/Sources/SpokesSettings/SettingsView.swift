@@ -11,11 +11,13 @@ public struct SettingsView: View {
     }
 
     private let isMultitouchAvailable: Bool
+    private let updates: AppUpdating
     @AppStorage(SettingsView.paneKey) private var pane = Pane.general.rawValue
     private static let paneKey = "settingsPane"
 
-    public init(isMultitouchAvailable: Bool) {
+    public init(isMultitouchAvailable: Bool, updates: AppUpdating) {
         self.isMultitouchAvailable = isMultitouchAvailable
+        self.updates = updates
     }
 
     /// Opens the Settings window on `pane` next time it is shown.
@@ -26,7 +28,7 @@ public struct SettingsView: View {
     public var body: some View {
         TabView(selection: $pane) {
             Tab("General", systemImage: "gearshape", value: Pane.general.rawValue) {
-                GeneralSettings(isMultitouchAvailable: isMultitouchAvailable)
+                GeneralSettings(isMultitouchAvailable: isMultitouchAvailable, updates: updates)
             }
             Tab("Actions", systemImage: "circle.grid.cross", value: Pane.actions.rawValue) {
                 ActionsSettings()

@@ -6,6 +6,7 @@ import SpokesIntelligence
 import SpokesPermissions
 import SpokesTextBridge
 import SpokesTriggers
+import SpokesUpdates
 import SpokesVoice
 import SpokesWheel
 
@@ -13,7 +14,7 @@ import SpokesWheel
 /// a service; tests build their own graph from fakes.
 ///
 /// AI runs on the user's own key, straight from this Mac to the provider: the app
-/// talks to no Spokes server.
+/// talks to no Spokes server. Updates come from GitHub; development builds never update.
 @MainActor
 final class AppEnvironment {
     let configuration: ConfigurationStore
@@ -24,6 +25,7 @@ final class AppEnvironment {
     let context: ContextProviding
     let ai: AISetupStore
     let voice: SpeechCapturing
+    let updates: AppUpdating
     let isMultitouchAvailable: Bool
 
     init() {
@@ -36,6 +38,11 @@ final class AppEnvironment {
         context = FrontmostContextProvider()
         ai = AISetupStore(secrets: secrets)
         voice = LiveSpeechCapture()
+        #if DEBUG
+            updates = DisabledUpdater()
+        #else
+            updates = SparkleUpdater()
+        #endif
         isMultitouchAvailable = TriggerCoordinator.isMultitouchAvailable
     }
 

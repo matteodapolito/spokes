@@ -1,0 +1,19 @@
+app:
+  - changed-files:
+      - any-glob-to-any-file: ["app/Spokes/**", "app/Packages/**/Sources/**"]
+
+tests:
+  - changed-files:
+      - any-glob-to-any-file: "app/Packages/**/Tests/**"
+
+localization:
+  - changed-files:
+      - any-glob-to-any-file: "app/Spokes/Resources/Localizable.xcstrings"
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file: ["docs/**", "*.md"]
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file: [".github/**", "app/Scripts/**", "scripts/**", "Makefile", "cliff.toml"]

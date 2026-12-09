@@ -10,7 +10,7 @@ localization:
   - changed-files:
       - any-glob-to-any-file: "app/Spokes/Resources/Localizable.xcstrings"
 
-docs:
+documentation:
   - changed-files:
       - any-glob-to-any-file: ["docs/**", "*.md"]
 

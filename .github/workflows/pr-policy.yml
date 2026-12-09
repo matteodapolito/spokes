@@ -1,0 +1,85 @@
+name: Pull request policy
+
+# Reminds outside contributors of the issue-first policy in CONTRIBUTING.md: a pull request
+# should link an open issue labelled `approved`. It comments and labels; it never closes.
+# This privileged workflow only reads GitHub API data: never check out or run the pull request.
+on:
+  pull_request_target:
+    types: [opened, reopened, edited, synchronize, labeled, unlabeled]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: pr-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Check the linked issue and the size
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const { owner, repo } = context.repo;
+            const trusted = ["OWNER", "MEMBER", "COLLABORATOR"].includes(pr.author_association)
+              || pr.user.type === "Bot";
+            if (trusted) return core.info(`Pull request by @${pr.user.login}: exempt.`);
+
+            // Leaves one comment per topic and updates it, so pushes don't add noise.
+            const upsert = async (marker, body) => {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner, repo, issue_number: pr.number, per_page: 100,
+              });
+              const existing = comments.find(c => c.user.type === "Bot" && c.body.includes(marker));
+              if (!body) {
+                if (existing) await github.rest.issues.deleteComment({ owner, repo, comment_id: existing.id });
+                return;
+              }
+              const text = `${marker}\n${body}`;
+              if (existing) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body: text });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body: text });
+              }
+            };
+            const setLabel = async (name, on) => {
+              const has = pr.labels.some(l => l.name === name);
+              if (on && !has) await github.rest.issues.addLabels({ owner, repo, issue_number: pr.number, labels: [name] });
+              if (!on && has) await github.rest.issues.removeLabel({ owner, repo, issue_number: pr.number, name });
+            };
+
+            // An open issue labelled `approved`, linked with "Fixes #123" or similar.
+            const numbers = [...new Set([...(pr.body ?? "").matchAll(
+              /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+#(\d+)\b/gi
+            )].map(m => Number(m[1])))];
+            let approved = false;
+            for (const issue_number of numbers) {
+              try {
+                const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number });
+                approved = !issue.pull_request && issue.state === "open"
+                  && issue.labels.some(l => (typeof l === "string" ? l : l.name) === "approved");
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+              if (approved) break;
+            }
+            await setLabel("needs-issue", !approved);
+            await upsert("<!-- pr-policy:issue -->", approved ? null : [
+              `Thanks for the pull request, @${pr.user.login}.`,
+              "",
+              "Spokes is issue-first: changes are agreed on in an issue before they are reviewed. " +
+              "Link an open issue labelled `approved` with `Fixes #<issue>` in the description, " +
+              "or open one to discuss the change. Small documentation fixes are fine as they are.",
+              "",
+              `See [CONTRIBUTING.md](https://github.com/${owner}/${repo}/blob/main/CONTRIBUTING.md).`,
+            ].join("\n"));
+
+            // Large changes are hard to review well.
+            const large = pr.additions > 1000;
+            await upsert("<!-- pr-policy:size -->", large
+              ? `This pull request adds ${pr.additions} lines. Could it be split into smaller, focused ones?`
+              : null);

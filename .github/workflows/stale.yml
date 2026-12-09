@@ -29,5 +29,5 @@ jobs:
           days-before-close: 7
           stale-issue-label: stale
           stale-pr-label: stale
-          exempt-issue-labels: "pinned,security,confirmed,help wanted"
+          exempt-issue-labels: "pinned,security,confirmed,approved,help wanted"
           exempt-pr-labels: "pinned,security"

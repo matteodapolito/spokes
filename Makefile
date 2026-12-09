@@ -1,4 +1,4 @@
-.PHONY: help install project dev stop run-app dev-cert reset-permissions format check test
+.PHONY: help install project dev stop run-app dev-cert reset-permissions format check test release
 
 APP_DIR := app
 APP_BUILD := $(APP_DIR)/build
@@ -6,7 +6,7 @@ SWIFT_SOURCES := $(APP_DIR)/Spokes/Sources $(APP_DIR)/Packages/SpokesKit/Sources
 
 help:
 	@echo "Targets:"
-	@echo "  make install            Install the tooling (XcodeGen)"
+	@echo "  make install            Install the tooling (XcodeGen, git-cliff)"
 	@echo "  make dev-cert           Create a local signing certificate so permissions survive rebuilds"
 	@echo "  make dev                Build and open the app, follow its logs; Ctrl-C quits it"
 	@echo "  make stop               Quit the app started by make dev or make run-app"
@@ -16,9 +16,11 @@ help:
 	@echo "  make format             Format the Swift sources with swift-format"
 	@echo "  make check              Lint the Swift sources and build the app"
 	@echo "  make test               Run the Swift package tests"
+	@echo "  make release VERSION=x  Write the release notes, commit and tag vx (x.y.z or x.y.z-beta.n)"
 
 install:
 	@command -v xcodegen >/dev/null || brew install xcodegen
+	@command -v git-cliff >/dev/null || brew install git-cliff
 
 project:
 	cd $(APP_DIR) && xcodegen generate
@@ -51,3 +53,5 @@ check: project
 test:
 	cd $(APP_DIR)/Packages/SpokesKit && swift test
 
+release:
+	@./scripts/release.sh "$(VERSION)"

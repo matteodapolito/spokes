@@ -1,0 +1,2362 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ is limiting requests or your account is out of credit. Try again shortly." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sta limitando le richieste o il tuo account ha finito il credito. Riprova tra poco."
+          }
+        }
+      }
+    },
+    "%@ rejected your API key. Check it in Settings › AI." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ha rifiutato la tua chiave API. Controllala in Impostazioni › AI."
+          }
+        }
+      }
+    },
+    "%@ returned an error (%lld)." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ha restituito un errore (%lld)."
+          }
+        }
+      }
+    },
+    "%@ stopped with an error." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ si è fermato con un errore."
+          }
+        }
+      }
+    },
+    "%lld" : {
+      "shouldTranslate" : false
+    },
+    "A few words, shown on the wheel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poche parole, mostrate sulla ruota"
+          }
+        }
+      }
+    },
+    "A light tap each time you move to another spoke." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un tocco leggero ogni volta che passi a un altro spicchio."
+          }
+        }
+      }
+    },
+    "AI" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI"
+          }
+        }
+      }
+    },
+    "AI text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo AI"
+          }
+        }
+      }
+    },
+    "AI · from your voice" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI · dalla tua voce"
+          }
+        }
+      }
+    },
+    "AI · preview" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI · anteprima"
+          }
+        }
+      }
+    },
+    "AI · replaces the text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI · sostituisce il testo"
+          }
+        }
+      }
+    },
+    "AI · selected text or your voice" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AI · testo selezionato o la tua voce"
+          }
+        }
+      }
+    },
+    "API key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave API"
+          }
+        }
+      }
+    },
+    "API key (optional)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiave API (facoltativa)"
+          }
+        }
+      }
+    },
+    "About half as long" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Circa la metà"
+          }
+        }
+      }
+    },
+    "Accessibility" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibilità"
+          }
+        }
+      }
+    },
+    "Accessibility is on" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accessibilità attiva"
+          }
+        }
+      }
+    },
+    "Accessibility lets Spokes notice the gesture, read the text you select and paste the result. Spokes never reads anything you haven't selected." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'accessibilità permette a Spokes di accorgersi del gesto, leggere il testo che selezioni e incollare il risultato. Spokes non legge mai niente che tu non abbia selezionato."
+          }
+        }
+      }
+    },
+    "Actions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azioni"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi"
+          }
+        }
+      }
+    },
+    "Add App…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi app…"
+          }
+        }
+      }
+    },
+    "Add your key to see the models you can use." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi la tua chiave per vedere i modelli che puoi usare."
+          }
+        }
+      }
+    },
+    "Address" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indirizzo"
+          }
+        }
+      }
+    },
+    "Allow the microphone for Spokes in System Settings." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Consenti il microfono a Spokes nelle Impostazioni di Sistema."
+          }
+        }
+      }
+    },
+    "Amber" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambra"
+          }
+        }
+      }
+    },
+    "Any server that speaks the OpenAI API, like Ollama or LM Studio on this Mac." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualsiasi server compatibile con l'API di OpenAI, come Ollama o LM Studio su questo Mac."
+          }
+        }
+      }
+    },
+    "AppleScript" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript"
+          }
+        }
+      }
+    },
+    "Ask before the first run" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiedi prima del primo uso"
+          }
+        }
+      }
+    },
+    "Ask on first use" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chiedi al primo uso"
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indietro"
+          }
+        }
+      }
+    },
+    "Best, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un saluto, %@"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blu"
+          }
+        }
+      }
+    },
+    "Bullet points" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elenco puntato"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Cancelled." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annullato."
+          }
+        }
+      }
+    },
+    "Chat message" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messaggio in chat"
+          }
+        }
+      }
+    },
+    "Choose a model" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un modello"
+          }
+        }
+      }
+    },
+    "Clean text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo pulito"
+          }
+        }
+      }
+    },
+    "Clearer, same meaning" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più chiaro, stesso senso"
+          }
+        }
+      }
+    },
+    "Click while three fingers rest on the trackpad." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai clic con tre dita appoggiate sul trackpad."
+          }
+        }
+      }
+    },
+    "Colour" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colore"
+          }
+        }
+      }
+    },
+    "Connect your AI" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega la tua AI"
+          }
+        }
+      }
+    },
+    "Connect your AI in Settings to use AI actions." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collega la tua AI nelle Impostazioni per usare le azioni AI."
+          }
+        }
+      }
+    },
+    "Connected. AI actions are ready." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegato. Le azioni AI sono pronte."
+          }
+        }
+      }
+    },
+    "Connected. Choose the model Spokes should use." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collegato. Scegli il modello che Spokes deve usare."
+          }
+        }
+      }
+    },
+    "Connecting to %@…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connessione a %@…"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiato"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia"
+          }
+        }
+      }
+    },
+    "Copy it" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copialo"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
+        }
+      }
+    },
+    "Delete Profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina profilo"
+          }
+        }
+      }
+    },
+    "Description" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descrizione"
+          }
+        }
+      }
+    },
+    "Detailed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dettagliata"
+          }
+        }
+      }
+    },
+    "Dictate" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detta"
+          }
+        }
+      }
+    },
+    "Dictation isn't available for this language on this Mac." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dettatura non è disponibile per questa lingua su questo Mac."
+          }
+        }
+      }
+    },
+    "Direct" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diretto"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fatto"
+          }
+        }
+      }
+    },
+    "Draft my answer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scrive la mia risposta"
+          }
+        }
+      }
+    },
+    "Drag to reorder. Up to %lld spokes; numbers 1–%lld pick them." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina per riordinare. Fino a %1$lld spicchi; i numeri 1–%2$lld li scelgono."
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email"
+          }
+        }
+      }
+    },
+    "Ember" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Brace"
+          }
+        }
+      }
+    },
+    "Enter the address of your AI server, like http://localhost:11434/v1." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci l'indirizzo del tuo server AI, ad esempio http://localhost:11434/v1."
+          }
+        }
+      }
+    },
+    "Everywhere" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ovunque"
+          }
+        }
+      }
+    },
+    "Fix" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correggi"
+          }
+        }
+      }
+    },
+    "Force click" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clic con pressione"
+          }
+        }
+      }
+    },
+    "Force click opens the wheel only when text is selected" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il clic con pressione apre la ruota solo se c’è testo selezionato"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Formato"
+          }
+        }
+      }
+    },
+    "Four-finger tap" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocco con quattro dita"
+          }
+        }
+      }
+    },
+    "Friendly" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cordiale"
+          }
+        }
+      }
+    },
+    "General" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generali"
+          }
+        }
+      }
+    },
+    "Get a key from %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crea una chiave su %@"
+          }
+        }
+      }
+    },
+    "Get started" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia"
+          }
+        }
+      }
+    },
+    "Getting ready…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mi preparo…"
+          }
+        }
+      }
+    },
+    "Graphite" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafite"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde"
+          }
+        }
+      }
+    },
+    "Hold ⌥ and click. Works with any mouse." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni premuto ⌥ e fai clic. Funziona con qualsiasi mouse."
+          }
+        }
+      }
+    },
+    "How do you like to sound?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come ti piace suonare?"
+          }
+        }
+      }
+    },
+    "How do you sign off?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come chiudi le email?"
+          }
+        }
+      }
+    },
+    "How do you want to open the wheel?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come vuoi aprire la ruota?"
+          }
+        }
+      }
+    },
+    "How long should it be?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto deve essere lunga?"
+          }
+        }
+      }
+    },
+    "How should it sound?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Che tono deve avere?"
+          }
+        }
+      }
+    },
+    "I didn't hear anything." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non ho sentito niente."
+          }
+        }
+      }
+    },
+    "If Look Up uses three-finger tap, turn it off in Trackpad settings." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se Cerca usa il tocco con tre dita, disattivalo nelle impostazioni del Trackpad."
+          }
+        }
+      }
+    },
+    "Indigo" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indaco"
+          }
+        }
+      }
+    },
+    "Insert snippet" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci testo"
+          }
+        }
+      }
+    },
+    "Inserts a snippet" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisce un testo"
+          }
+        }
+      }
+    },
+    "Instructions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Istruzioni"
+          }
+        }
+      }
+    },
+    "Into your language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nella tua lingua"
+          }
+        }
+      }
+    },
+    "Keyboard shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorciatoia da tastiera"
+          }
+        }
+      }
+    },
+    "Kind regards, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cordiali saluti, %@"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più tardi"
+          }
+        }
+      }
+    },
+    "Length" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lunghezza"
+          }
+        }
+      }
+    },
+    "Let Spokes see your gesture and your text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fai vedere a Spokes il tuo gesto e il tuo testo"
+          }
+        }
+      }
+    },
+    "Library" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libreria"
+          }
+        }
+      }
+    },
+    "Link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Link"
+          }
+        }
+      }
+    },
+    "Listening. Start speaking…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ti ascolto. Inizia a parlare…"
+          }
+        }
+      }
+    },
+    "Load models" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica i modelli"
+          }
+        }
+      }
+    },
+    "Match the app" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come l'app"
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media"
+          }
+        }
+      }
+    },
+    "Model" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modello"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
+          }
+        }
+      }
+    },
+    "New Action…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuova azione…"
+          }
+        }
+      }
+    },
+    "New action" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuova azione"
+          }
+        }
+      }
+    },
+    "Next" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanti"
+          }
+        }
+      }
+    },
+    "No sign-off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna firma"
+          }
+        }
+      }
+    },
+    "Notes into an email" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagli appunti all'email"
+          }
+        }
+      }
+    },
+    "Nothing is answering at %@. Is your AI server running?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna risposta da %@. Il tuo server AI è acceso?"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "On" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "On the wheel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sulla ruota"
+          }
+        }
+      }
+    },
+    "Open Spokes at login" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Spokes all'avvio"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Impostazioni di Sistema"
+          }
+        }
+      }
+    },
+    "Open link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri link"
+          }
+        }
+      }
+    },
+    "Open the wheel with" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri la ruota con"
+          }
+        }
+      }
+    },
+    "Opens a link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apre un link"
+          }
+        }
+      }
+    },
+    "Option-click" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opzione-clic"
+          }
+        }
+      }
+    },
+    "Or describe it" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oppure descrivilo"
+          }
+        }
+      }
+    },
+    "Other…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altro…"
+          }
+        }
+      }
+    },
+    "Output" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risultato"
+          }
+        }
+      }
+    },
+    "Permissions" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permessi"
+          }
+        }
+      }
+    },
+    "Pick a profile" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli un profilo"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosa"
+          }
+        }
+      }
+    },
+    "Polish" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifinisci"
+          }
+        }
+      }
+    },
+    "Polish, Shorten and Reply use this tone. Later you can give each app its own." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rifinisci, Accorcia e Rispondi usano questo tono. Poi potrai darne uno a ogni app."
+          }
+        }
+      }
+    },
+    "Press a shortcut, anywhere." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi una scorciatoia, ovunque."
+          }
+        }
+      }
+    },
+    "Press firmly on the trackpad, then let go." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi con decisione sul trackpad, poi rilascia."
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "Professional" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Professionale"
+          }
+        }
+      }
+    },
+    "Profiles" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Profili"
+          }
+        }
+      }
+    },
+    "Provider" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provider"
+          }
+        }
+      }
+    },
+    "Purple" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viola"
+          }
+        }
+      }
+    },
+    "Quit Spokes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esci da Spokes"
+          }
+        }
+      }
+    },
+    "Remove" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Togli"
+          }
+        }
+      }
+    },
+    "Replace" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci"
+          }
+        }
+      }
+    },
+    "Replace the selection" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci la selezione"
+          }
+        }
+      }
+    },
+    "Replace…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sostituisci…"
+          }
+        }
+      }
+    },
+    "Reply" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rispondi"
+          }
+        }
+      }
+    },
+    "Restart Spokes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia Spokes"
+          }
+        }
+      }
+    },
+    "Result" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risultato"
+          }
+        }
+      }
+    },
+    "Return or force click when you're done" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invio o clic con pressione quando hai finito"
+          }
+        }
+      }
+    },
+    "Run script" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui script"
+          }
+        }
+      }
+    },
+    "Run shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegui comando rapido"
+          }
+        }
+      }
+    },
+    "Runs a shell script" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegue uno script shell"
+          }
+        }
+      }
+    },
+    "Runs an AppleScript" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegue un AppleScript"
+          }
+        }
+      }
+    },
+    "Runs the shortcut “%@”" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esegue il comando rapido “%@”"
+          }
+        }
+      }
+    },
+    "SF Symbol" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simbolo SF"
+          }
+        }
+      }
+    },
+    "Same as my text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come il mio testo"
+          }
+        }
+      }
+    },
+    "Same as the Mac" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Come il Mac"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        }
+      }
+    },
+    "Script" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Script"
+          }
+        }
+      }
+    },
+    "Select some text first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prima seleziona del testo."
+          }
+        }
+      }
+    },
+    "Select text, press, flick. The right words, in the right tone, without leaving the app you're in." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selezioni, premi, scegli. Le parole giuste, col tono giusto, senza uscire dall'app in cui sei."
+          }
+        }
+      }
+    },
+    "Select the message below, then click with three fingers." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi fai clic con tre dita."
+          }
+        }
+      }
+    },
+    "Select the message below, then hold ⌥ and click." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi tieni premuto ⌥ e fai clic."
+          }
+        }
+      }
+    },
+    "Select the message below, then press firmly on the trackpad." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi premi con decisione sul trackpad."
+          }
+        }
+      }
+    },
+    "Select the message below, then press your shortcut." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi premi la tua scorciatoia."
+          }
+        }
+      }
+    },
+    "Select the message below, then tap with four fingers." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi tocca con quattro dita."
+          }
+        }
+      }
+    },
+    "Select the message below, then tap with three fingers." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona il messaggio qui sotto, poi tocca con tre dita."
+          }
+        }
+      }
+    },
+    "Selected text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo selezionato"
+          }
+        }
+      }
+    },
+    "Selected text, or your voice if none" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo selezionato, o la tua voce se non ce n’è"
+          }
+        }
+      }
+    },
+    "Set up %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configura %@"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni…"
+          }
+        }
+      }
+    },
+    "Setup" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Configurazione"
+          }
+        }
+      }
+    },
+    "Shell (zsh)" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell (zsh)"
+          }
+        }
+      }
+    },
+    "Short" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breve"
+          }
+        }
+      }
+    },
+    "Shortcut" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorciatoia"
+          }
+        }
+      }
+    },
+    "Shortcut name" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome del comando rapido"
+          }
+        }
+      }
+    },
+    "Shorten" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accorcia"
+          }
+        }
+      }
+    },
+    "Show Welcome…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra benvenuto…"
+          }
+        }
+      }
+    },
+    "Show it first" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostralo prima"
+          }
+        }
+      }
+    },
+    "Sign-off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firma"
+          }
+        }
+      }
+    },
+    "Something went wrong." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Qualcosa è andato storto."
+          }
+        }
+      }
+    },
+    "Speak, get clean text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parli, e lui scrive pulito"
+          }
+        }
+      }
+    },
+    "Spelling and grammar" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ortografia e grammatica"
+          }
+        }
+      }
+    },
+    "Spoken language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua parlata"
+          }
+        }
+      }
+    },
+    "Spokes" : {
+      "shouldTranslate" : false
+    },
+    "Spokes Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni di Spokes"
+          }
+        }
+      }
+    },
+    "Spokes asks these once, the first time you use the action or add it to the wheel." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes le chiede una volta sola, la prima volta che usi l’azione o la aggiungi alla ruota."
+          }
+        }
+      }
+    },
+    "Spokes could not reach the internet." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes non riesce a raggiungere internet."
+          }
+        }
+      }
+    },
+    "Spokes could not save to your Keychain (error %d)." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes non è riuscito a salvare nel Portachiavi (errore %d)."
+          }
+        }
+      }
+    },
+    "Spokes is already on but nothing happens? Select it in the list, remove it with −, then press Open System Settings again." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes è già attivo ma non succede niente? Selezionalo nella lista, toglilo con −, poi premi di nuovo Apri Impostazioni di Sistema."
+          }
+        }
+      }
+    },
+    "Spokes needs Accessibility access to do this." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per farlo Spokes ha bisogno dell'accesso all'accessibilità."
+          }
+        }
+      }
+    },
+    "Spokes uses the AI account you already have. Your text goes straight from your Mac to it, never through us." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spokes usa l'account AI che hai già. Il tuo testo va direttamente dal Mac al provider, mai attraverso di noi."
+          }
+        }
+      }
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passo %1$lld di %2$lld"
+          }
+        }
+      }
+    },
+    "Stored in this Mac's Keychain, never synced and never sent anywhere but %@. Tip: create a key just for Spokes, with a monthly spending limit." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvata nel Portachiavi di questo Mac, mai sincronizzata e mai inviata ad altri che a %@. Consiglio: crea una chiave solo per Spokes, con un limite di spesa mensile."
+          }
+        }
+      }
+    },
+    "Tap feedback on the trackpad" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback tattile sul trackpad"
+          }
+        }
+      }
+    },
+    "Tap the trackpad lightly with four fingers." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca leggermente il trackpad con quattro dita."
+          }
+        }
+      }
+    },
+    "Tap the trackpad lightly with three fingers." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca leggermente il trackpad con tre dita."
+          }
+        }
+      }
+    },
+    "Teal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde acqua"
+          }
+        }
+      }
+    },
+    "Test" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prova"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testo"
+          }
+        }
+      }
+    },
+    "Thanks, %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie, %@"
+          }
+        }
+      }
+    },
+    "That link is not valid." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il link non è valido."
+          }
+        }
+      }
+    },
+    "The keyboard shortcut always works too:" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funziona sempre anche la scorciatoia da tastiera:"
+          }
+        }
+      }
+    },
+    "The language of Spokes itself. What it writes follows each app's profile." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La lingua di Spokes. Quello che scrive segue il profilo di ogni app."
+          }
+        }
+      }
+    },
+    "The selected text is the shortcut's input." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il testo selezionato è l'input del comando rapido."
+          }
+        }
+      }
+    },
+    "The selection arrives on standard input and in $SPOKES_SELECTION." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La selezione arriva sullo standard input e in $SPOKES_SELECTION."
+          }
+        }
+      }
+    },
+    "Then pick Polish. Spokes replaces the text right here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poi scegli Rifinisci. Spokes sostituisce il testo proprio qui."
+          }
+        }
+      }
+    },
+    "These are the only places Spokes connects to. Spokes never stores or logs your text. Dictation is transcribed on this Mac: your voice never leaves it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sono gli unici indirizzi a cui Spokes si collega. Spokes non salva né registra mai il tuo testo. La dettatura viene trascritta su questo Mac: la tua voce non esce da qui."
+          }
+        }
+      }
+    },
+    "Three-finger click" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clic con tre dita"
+          }
+        }
+      }
+    },
+    "Three-finger tap" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocco con tre dita"
+          }
+        }
+      }
+    },
+    "Tone" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tono"
+          }
+        }
+      }
+    },
+    "Trackpad Settings…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni Trackpad…"
+          }
+        }
+      }
+    },
+    "Translate" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traduci"
+          }
+        }
+      }
+    },
+    "Translate into" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Traduci in"
+          }
+        }
+      }
+    },
+    "Try again" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprova"
+          }
+        }
+      }
+    },
+    "Try it" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Provalo"
+          }
+        }
+      }
+    },
+    "Turn On…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva…"
+          }
+        }
+      }
+    },
+    "Turn off three-finger drag in Accessibility settings if you use it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usi il trascinamento con tre dita, disattivalo nelle impostazioni di Accessibilità."
+          }
+        }
+      }
+    },
+    "Turn on Spokes in Privacy & Security › Accessibility. This page moves on by itself." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva Spokes in Privacy e sicurezza › Accessibilità. Questa pagina va avanti da sola."
+          }
+        }
+      }
+    },
+    "Type" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
+          }
+        }
+      }
+    },
+    "Use its own spokes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa i suoi spicchi"
+          }
+        }
+      }
+    },
+    "Use {{tone}} and {{language}} to follow the app's profile." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa {{tone}} e {{language}} per seguire il profilo dell'app."
+          }
+        }
+      }
+    },
+    "Used in %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usato in %@."
+          }
+        }
+      }
+    },
+    "Used in every app without its own profile." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usato in ogni app senza un profilo suo."
+          }
+        }
+      }
+    },
+    "Waiting for Accessibility" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa dell'accessibilità"
+          }
+        }
+      }
+    },
+    "Welcome to Spokes" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benvenuto in Spokes"
+          }
+        }
+      }
+    },
+    "What should your words become?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cosa devono diventare le tue parole?"
+          }
+        }
+      }
+    },
+    "Wheel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ruota"
+          }
+        }
+      }
+    },
+    "When you run an AI action, test the key or load models." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quando esegui un'azione AI, provi la chiave o carichi i modelli."
+          }
+        }
+      }
+    },
+    "Where AI runs" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dove funziona l'AI"
+          }
+        }
+      }
+    },
+    "Which language should it be in?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In che lingua?"
+          }
+        }
+      }
+    },
+    "Which language will you speak?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In che lingua parlerai?"
+          }
+        }
+      }
+    },
+    "Works on" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavora su"
+          }
+        }
+      }
+    },
+    "You can change it any time in Settings." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puoi cambiarlo quando vuoi nelle Impostazioni."
+          }
+        }
+      }
+    },
+    "Your AI server" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo server AI"
+          }
+        }
+      }
+    },
+    "Your answer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua risposta"
+          }
+        }
+      }
+    },
+    "Your own API key" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua chiave API"
+          }
+        }
+      }
+    },
+    "Your text goes straight from this Mac to the provider you choose." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tuo testo va direttamente da questo Mac al provider che scegli."
+          }
+        }
+      }
+    },
+    "Your voice" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La tua voce"
+          }
+        }
+      }
+    },
+    "e.g. friendly and direct" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "es. cordiale e diretto"
+          }
+        }
+      }
+    },
+    "macOS uses force click for Look Up. Spokes takes it over; you can still look up words with ⌃⌘D." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS usa il clic con pressione per Cerca. Spokes lo prende al suo posto; puoi ancora cercare le parole con ⌃⌘D."
+          }
+        }
+      }
+    },
+    "{{selection}} is replaced with the selected text, e.g. https://www.google.com/search?q={{selection}}" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{{selection}} viene sostituito dal testo selezionato, es. https://www.google.com/search?q={{selection}}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

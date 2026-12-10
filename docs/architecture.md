@@ -36,6 +36,7 @@ app target is thin; every feature is a local Swift package under `app/Packages/`
 | `SpokesPermissions` | Status and polling of Accessibility, microphone access, deep links to System Settings | `AXIsProcessTrustedWithOptions`, `AVCaptureDevice` |
 | `SpokesOnboarding` | The first-run flow, including the app language | SwiftUI |
 | `SpokesSettings` | The Settings window: General, Actions, Profiles, AI | SwiftUI `TabView` |
+| `SpokesUpdates` | `SparkleUpdater`, the live `AppUpdating`: scheduled checks with gentle reminders for a menu bar app, the beta channel; `DisabledUpdater` for development builds | [Sparkle](https://sparkle-project.org) 2 |
 
 The app target (`app/Spokes`) holds `SpokesApp` (a `MenuBarExtra` + `Settings` scene,
 `LSUIElement`), `AppEnvironment` (the composition root that builds the live implementations
@@ -88,5 +89,10 @@ See [privacy.md](privacy.md) for the user-facing version.
 Outside the Mac App Store, because the App Sandbox blocks Accessibility control of other apps
 and private frameworks are not allowed there: hardened runtime, no sandbox, Developer ID signing,
 notarisation and a DMG attached to a GitHub Release. Pushing a `v*` tag runs
-`.github/workflows/release.yml`; see [releasing.md](releasing.md). In-app updates with Sparkle
-are planned.
+`.github/workflows/release.yml`; see [releasing.md](releasing.md).
+
+Updates use Sparkle. Each DMG is also signed with an EdDSA key; publishing a release
+regenerates the appcast from the published releases and deploys it to GitHub Pages
+(`appcast.yml`, `scripts/appcast.py`). Pre-releases are on Sparkle's `beta` channel, offered
+only to users who opt in. Development builds use `DisabledUpdater`, so they never replace
+themselves with a release.

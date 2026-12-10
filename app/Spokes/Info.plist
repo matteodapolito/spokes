@@ -42,5 +42,13 @@
 	<string>© 2026 Matteo D'Apolito. MIT License.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Spokes listens only while you dictate, and turns your words into text on your Mac.</string>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUEnableSystemProfiling</key>
+	<false/>
+	<key>SUFeedURL</key>
+	<string>https://matteodapolito.github.io/spokes/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>$(SPARKLE_PUBLIC_KEY)</string>
 </dict>
 </plist>

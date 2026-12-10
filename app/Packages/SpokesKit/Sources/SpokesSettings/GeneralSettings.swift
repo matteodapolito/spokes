@@ -8,6 +8,7 @@ struct GeneralSettings: View {
     @Environment(ConfigurationStore.self) private var store
     @Environment(PermissionsCenter.self) private var permissions
     let isMultitouchAvailable: Bool
+    let updates: AppUpdating
     @State private var launchAtLogin = SMAppService.mainApp.status == .enabled
 
     private var availableTriggers: [TriggerKind] {
@@ -69,6 +70,8 @@ struct GeneralSettings: View {
                 Toggle("Open Spokes at login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, enabled in setLaunchAtLogin(enabled) }
             }
+
+            UpdateSettings(updates: updates)
         }
         .formStyle(.grouped)
     }

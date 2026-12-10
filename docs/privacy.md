@@ -34,6 +34,7 @@ you chose. Spokes has no server, so nobody else can read it.
 |---|---|---|
 | Your AI provider (`api.anthropic.com`, `api.openai.com`, `generativelanguage.googleapis.com`, `openrouter.ai`, or your custom URL) | When you run an AI action, test the key or load the model list | Your key, the selected text, the action's instruction, the app name and window title |
 | Apple (through macOS) | The first time you dictate in a language | A request for that language's speech model; no audio |
+| GitHub (`matteodapolito.github.io`, `github.com`) | Once a day, and when you check for updates; then to download an update | A request for the update feed; no information about your Mac |
 
 **Settings › AI** lists the same hosts, so you can check them with a firewall like Little Snitch
 or LuLu.

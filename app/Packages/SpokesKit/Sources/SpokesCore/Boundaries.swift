@@ -102,3 +102,22 @@ public enum SpokesError: LocalizedError, Equatable, Sendable {
         }
     }
 }
+
+/// Keeps Spokes up to date from the update feed published with each GitHub Release.
+/// Implementations are `@Observable`, so views that read these properties follow them.
+@MainActor
+public protocol AppUpdating: AnyObject {
+    /// False in development builds, which never update themselves.
+    var isAvailable: Bool { get }
+    /// False while a check or an update is in progress.
+    var canCheckForUpdates: Bool { get }
+    var automaticallyChecksForUpdates: Bool { get set }
+    var automaticallyDownloadsUpdates: Bool { get set }
+    /// Offer pre-releases (`x.y.z-beta.n`) as well as releases.
+    var receivesBetaUpdates: Bool { get set }
+    var lastUpdateCheckDate: Date? { get }
+    /// The version of an update found by a background check that the user hasn't seen yet.
+    var pendingUpdateVersion: String? { get }
+    /// Checks now and shows the result, including "you're up to date".
+    func checkForUpdates()
+}

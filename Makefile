@@ -1,4 +1,4 @@
-.PHONY: help install project dev stop run-app dev-cert reset-permissions format check test release
+.PHONY: help install project dev stop run-app dev-cert reset-permissions format check test release update-key
 
 APP_DIR := app
 APP_BUILD := $(APP_DIR)/build
@@ -17,6 +17,7 @@ help:
 	@echo "  make check              Lint the Swift sources and build the app"
 	@echo "  make test               Run the Swift package tests"
 	@echo "  make release VERSION=x  Write the release notes, commit and tag vx (x.y.z or x.y.z-beta.n)"
+	@echo "  make update-key         Create the update signing key, or print its public key"
 
 install:
 	@command -v xcodegen >/dev/null || brew install xcodegen
@@ -55,3 +56,8 @@ test:
 
 release:
 	@./scripts/release.sh "$(VERSION)"
+
+# Sparkle's generate_keys keeps the private key in the login keychain and prints the public one.
+update-key:
+	@cd $(APP_DIR)/Packages/SpokesKit && swift package resolve >/dev/null
+	@$(APP_DIR)/Packages/SpokesKit/.build/artifacts/sparkle/Sparkle/bin/generate_keys

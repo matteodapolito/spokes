@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a tag like v1.0.0 or v1.0.0-beta.1 (scripts/release.sh makes it) builds, signs,
-# notarises and publishes Spokes as a draft release. The secrets are in docs/releasing.md.
+# notarises and publishes Spokes as a draft release. Publishing the draft updates the appcast
+# (appcast.yml). The secrets are in docs/releasing.md.
 on:
   push:
     tags:
@@ -35,6 +36,7 @@ jobs:
           certificate-p12: ${{ secrets.DEVELOPER_ID_CERTIFICATE_P12 }}
           certificate-password: ${{ secrets.DEVELOPER_ID_CERTIFICATE_PASSWORD }}
           notary-key-p8: ${{ secrets.NOTARY_API_KEY_P8 }}
+          sparkle-private-key: ${{ secrets.SPARKLE_PRIVATE_KEY }}
 
       - name: Build, notarise and staple
         env:
@@ -86,7 +88,8 @@ jobs:
           case "$version" in *-beta.*) prerelease="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag $prerelease \
             --title "Spokes $version" --notes-file "$RUNNER_TEMP/notes.md" \
-            "app/build/release/Spokes-$version.dmg" "app/build/release/Spokes-$version.dmg.sha256"
+            "app/build/release/Spokes-$version.dmg" "app/build/release/Spokes-$version.dmg.sha256" \
+            "app/build/release/Spokes-$version.update.json"
 
       - name: Remove the signing keychain
         if: always()

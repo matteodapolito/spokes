@@ -9,6 +9,7 @@ How the app behaves. If the app and a page here disagree, that is a bug.
 - [Actions](actions.md): the built-in actions, setup questions, voice, and your own actions
 - [Profiles](profiles.md): a tone, a language and a wheel for each app
 - [AI providers](ai-providers.md): connecting your own key or a local model
+- [Updates](updates.md): automatic updates and the beta channel
 - [Privacy](privacy.md): what Spokes reads, where it goes, and what it never keeps
 
 ## For developers

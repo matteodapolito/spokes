@@ -27,3 +27,6 @@ app/Config/Local.xcconfig
 
 # Local development
 app/build/
+
+# Sparkle update signing key, if exported here (docs/releasing.md)
+sparkle-private-key*

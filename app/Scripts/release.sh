@@ -5,7 +5,8 @@
 #
 # Needs:
 #   app/Config/Local.xcconfig   SPOKES_TEAM_ID = <team id>
-#   a "Developer ID Application" identity for that team in the keychain
+#   a "Developer ID Application" identity of that team in the keychain. The script signs only
+#   with that exact certificate and checks the result, never with another team's identity.
 #   NOTARY_KEY_PATH, NOTARY_KEY_ID, NOTARY_ISSUER_ID   an App Store Connect API key (.p8)
 #   SPARKLE_PRIVATE_KEY_PATH   the update signing key, exported with generate_keys -x
 #
@@ -46,6 +47,14 @@ if [ -z "$team" ]; then
     echo "error: SPOKES_TEAM_ID is empty. Set it in app/Config/Local.xcconfig." >&2
     exit 1
 fi
+# The Developer ID certificate of SPOKES_TEAM_ID, by its SHA-1, so no other team's identity on
+# this Mac can be picked by name.
+identity="$(security find-identity -v -p codesigning |
+    awk -v team="($team)\"" '/"Developer ID Application: / && index($0, team) { print $2; exit }')"
+if [ -z "$identity" ]; then
+    echo "error: no Developer ID Application certificate of team $team in the keychain." >&2
+    exit 1
+fi
 if [ -z "$(setting SPARKLE_PUBLIC_KEY)" ]; then
     echo "error: SPARKLE_PUBLIC_KEY in project.yml is empty, so the app couldn't verify updates." >&2
     exit 1
@@ -63,7 +72,7 @@ xcodebuild archive \
     -destination 'generic/platform=macOS' -archivePath "$archive" \
     -clonedSourcePackagesDirPath "$packages" \
     CURRENT_PROJECT_VERSION="$build_number" \
-    SPOKES_CODE_SIGN_STYLE=Manual SPOKES_CODE_SIGN_IDENTITY="Developer ID Application" \
+    SPOKES_CODE_SIGN_STYLE=Manual SPOKES_CODE_SIGN_IDENTITY="$identity" \
     -quiet
 
 cat >"$out/ExportOptions.plist" <<PLIST
@@ -76,7 +85,7 @@ cat >"$out/ExportOptions.plist" <<PLIST
     <key>signingStyle</key>
     <string>manual</string>
     <key>signingCertificate</key>
-    <string>Developer ID Application</string>
+    <string>$identity</string>
     <key>teamID</key>
     <string>$team</string>
 </dict>
@@ -87,8 +96,13 @@ echo "Exporting with Developer ID"
 xcodebuild -exportArchive -archivePath "$archive" -exportPath "$out/export" \
     -exportOptionsPlist "$out/ExportOptions.plist" -quiet
 
-# Sparkle.framework and its helpers must carry our Developer ID signature too.
+# The app, Sparkle.framework and its helpers must all carry our team's signature.
 codesign --verify --deep --strict "$out/export/Spokes.app"
+signed_team="$(codesign -dv "$out/export/Spokes.app" 2>&1 | awk -F= '/^TeamIdentifier=/ { print $2 }')"
+if [ "$signed_team" != "$team" ]; then
+    echo "error: the exported app is signed by team '$signed_team', not $team." >&2
+    exit 1
+fi
 
 echo "Creating the disk image"
 staging="$out/dmg"
@@ -96,7 +110,7 @@ mkdir -p "$staging"
 ditto "$out/export/Spokes.app" "$staging/Spokes.app"
 ln -s /Applications "$staging/Applications"
 hdiutil create -volname "Spokes" -srcfolder "$staging" -fs APFS -format ULFO "$dmg" -quiet
-codesign --sign "Developer ID Application" --timestamp "$dmg"
+codesign --sign "$identity" --timestamp "$dmg"
 
 echo "Notarising (this takes a few minutes)"
 xcrun notarytool submit "$dmg" \
